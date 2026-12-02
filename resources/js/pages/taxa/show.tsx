@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import { SiteLayout } from '@/layouts/site-layout';
 import type {
     ImageBasis,
-    ImagesBasis,
     TaxonDescription,
     TaxonImage,
     TaxonProfile,
@@ -12,10 +11,18 @@ import type {
 
 const GALLERIES: Array<{ basis: ImageBasis; title: string; alt: string }> = [
     { basis: 'HumanObservation', title: 'Photo images', alt: 'Photo of' },
-    { basis: 'PreservedSpecimen', title: 'Herbarium specimens', alt: 'Herbarium specimen of' },
+    {
+        basis: 'PreservedSpecimen',
+        title: 'Herbarium specimens',
+        alt: 'Herbarium specimen of',
+    },
 ];
 
-function DescriptionTabs({ descriptions }: { descriptions: TaxonDescription[] }) {
+function DescriptionTabs({
+    descriptions,
+}: {
+    descriptions: TaxonDescription[];
+}) {
     const [active, setActive] = useState(0);
     const current = descriptions[active];
 
@@ -25,7 +32,11 @@ function DescriptionTabs({ descriptions }: { descriptions: TaxonDescription[] })
 
     return (
         <section className="mt-8">
-            <div role="tablist" aria-label="Descriptions" className="flex flex-wrap gap-1 border-b border-[#d7e0d9]">
+            <div
+                role="tablist"
+                aria-label="Descriptions"
+                className="flex flex-wrap gap-1 border-b border-[#d7e0d9]"
+            >
                 {descriptions.map((description, index) => (
                     <button
                         key={description.caption}
@@ -49,18 +60,34 @@ function DescriptionTabs({ descriptions }: { descriptions: TaxonDescription[] })
                     <div className="mt-1 text-sm text-[#5a6b61]">
                         [
                         {current.url ? (
-                            <a href={current.url} target="_blank" rel="noreferrer" className="underline hover:text-[#1e352f]">
-                                <span dangerouslySetInnerHTML={{ __html: current.source }} />
+                            <a
+                                href={current.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="underline hover:text-[#1e352f]"
+                            >
+                                <span
+                                    dangerouslySetInnerHTML={{
+                                        __html: current.source,
+                                    }}
+                                />
                             </a>
                         ) : (
-                            <span dangerouslySetInnerHTML={{ __html: current.source }} />
+                            <span
+                                dangerouslySetInnerHTML={{
+                                    __html: current.source,
+                                }}
+                            />
                         )}
                         ]
                     </div>
                 )}
                 <div className="mt-4 space-y-3 leading-relaxed">
                     {current.desc.map((paragraph, index) => (
-                        <div key={index} dangerouslySetInnerHTML={{ __html: paragraph }} />
+                        <div
+                            key={index}
+                            dangerouslySetInnerHTML={{ __html: paragraph }}
+                        />
                     ))}
                 </div>
             </div>
@@ -110,7 +137,7 @@ function Lightbox({
             <button
                 type="button"
                 onClick={onClose}
-                className="absolute right-4 top-4 rounded border border-white/40 px-3 py-1 text-sm text-white hover:bg-white/10"
+                className="absolute top-4 right-4 rounded border border-white/40 px-3 py-1 text-sm text-white hover:bg-white/10"
             >
                 Close
             </button>
@@ -120,11 +147,19 @@ function Lightbox({
                 className="max-h-[78vh] max-w-full object-contain"
                 onClick={(event) => event.stopPropagation()}
             />
-            <div className="flex max-w-3xl flex-wrap items-center justify-center gap-2 text-sm text-white" onClick={(event) => event.stopPropagation()}>
+            <div
+                className="flex max-w-3xl flex-wrap items-center justify-center gap-2 text-sm text-white"
+                onClick={(event) => event.stopPropagation()}
+            >
                 {image.copyrightHolder && <span>{image.copyrightHolder}</span>}
                 {image.fulldate && <span>{image.fulldate}</span>}
                 {image.licenseUrl ? (
-                    <a href={image.licenseUrl} target="_blank" rel="noreferrer" className="underline">
+                    <a
+                        href={image.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline"
+                    >
                         {image.licenseLabel || 'License'}
                     </a>
                 ) : (
@@ -132,10 +167,17 @@ function Lightbox({
                 )}
             </div>
             {images.length > 1 && (
-                <div className="flex gap-2" onClick={(event) => event.stopPropagation()}>
+                <div
+                    className="flex gap-2"
+                    onClick={(event) => event.stopPropagation()}
+                >
                     <button
                         type="button"
-                        onClick={() => onNavigate((index - 1 + images.length) % images.length)}
+                        onClick={() =>
+                            onNavigate(
+                                (index - 1 + images.length) % images.length,
+                            )
+                        }
                         className="rounded border border-white/40 px-3 py-1 text-sm text-white hover:bg-white/10"
                     >
                         Previous
@@ -177,7 +219,10 @@ function ImageGallery({
     return (
         <section className="mt-8 print:hidden">
             <h2 className="mb-3 text-xl font-semibold text-[#1e352f]">
-                {title} <span className="text-sm font-normal text-[#5a6b61]">({images.length})</span>
+                {title}{' '}
+                <span className="text-sm font-normal text-[#5a6b61]">
+                    ({images.length})
+                </span>
             </h2>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                 {visible.map((image, index) => (
@@ -244,7 +289,11 @@ function ContextSection({
                     <dd className="text-right">
                         <span className="italic">{sciname}</span>
                         {parentTid !== null && (
-                            <a href={`/taxa/${parentTid}`} className="ml-2 text-[#1e352f] underline" title="Go to parent taxon">
+                            <a
+                                href={`/taxa/${parentTid}`}
+                                className="ml-2 text-[#1e352f] underline"
+                                title="Go to parent taxon"
+                            >
                                 ↑
                             </a>
                         )}
@@ -255,7 +304,10 @@ function ContextSection({
                         <dt className="font-semibold">Family</dt>
                         <dd className="text-right">
                             {family.tid !== null ? (
-                                <a href={`/taxa/${family.tid}`} className="italic text-[#1e352f] underline">
+                                <a
+                                    href={`/taxa/${family.tid}`}
+                                    className="text-[#1e352f] italic underline"
+                                >
                                     {family.family}
                                 </a>
                             ) : (
@@ -266,7 +318,9 @@ function ContextSection({
                 )}
                 <div className="flex justify-between gap-3 py-2">
                     <dt className="font-semibold">Common Names</dt>
-                    <dd className="text-right">{names.length > 0 ? names.join(', ') : 'none'}</dd>
+                    <dd className="text-right">
+                        {names.length > 0 ? names.join(', ') : 'none'}
+                    </dd>
                 </div>
                 {origin && (
                     <div className="flex justify-between gap-3 py-2">
@@ -279,7 +333,11 @@ function ContextSection({
                         <dt className="font-semibold">Synonyms</dt>
                         <dd className="text-right">
                             {synonyms.map((synonym) => (
-                                <a key={synonym.tid} href={`/taxa/${synonym.tid}`} className="block italic text-[#1e352f] underline">
+                                <a
+                                    key={synonym.tid}
+                                    href={`/taxa/${synonym.tid}`}
+                                    className="block text-[#1e352f] italic underline"
+                                >
                                     {synonym.sciname} {synonym.author}
                                 </a>
                             ))}
@@ -309,11 +367,17 @@ export default function Show({
 }: TaxonProfile) {
     const title = `${sciname} ${author}`.trim();
     const commonName = vernacular.names[0] ?? vernacular.basename;
-    const primaryImage = imagesBasis.HumanObservation[0] ?? imagesBasis.PreservedSpecimen[0] ?? null;
+    const primaryImage =
+        imagesBasis.HumanObservation[0] ??
+        imagesBasis.PreservedSpecimen[0] ??
+        null;
     const ambiguous = acceptedSynonyms.length > 0;
     const webLinks = [
         ...taxalinks.filter((link) => !/ipni|usda/i.test(link.title)),
-        { title: 'IPNI', url: `https://www.ipni.org/search?q=${encodeURIComponent(sciname)}` },
+        {
+            title: 'IPNI',
+            url: `https://www.ipni.org/search?q=${encodeURIComponent(sciname)}`,
+        },
         { title: 'USDA PLANTS Database', url: 'https://plants.usda.gov/' },
     ];
 
@@ -331,7 +395,9 @@ export default function Show({
                         <h1 className="text-3xl font-semibold">
                             <span className="italic">{sciname}</span> {author}
                         </h1>
-                        <h2 className="mt-2 text-2xl italic text-[#3f5a4d]">{commonName}</h2>
+                        <h2 className="mt-2 text-2xl text-[#3f5a4d] italic">
+                            {commonName}
+                        </h2>
                     </div>
                     <button
                         type="button"
@@ -346,9 +412,15 @@ export default function Show({
                     <div className="min-w-0">
                         {primaryImage && (
                             <figure className="print:hidden">
-                                <img src={primaryImage.url} alt={sciname} className="max-h-96 w-full rounded object-cover" />
+                                <img
+                                    src={primaryImage.url}
+                                    alt={sciname}
+                                    className="max-h-96 w-full rounded object-cover"
+                                />
                                 {primaryImage.copyrightHolder && (
-                                    <figcaption className="mt-1 text-sm text-[#5a6b61]">{primaryImage.copyrightHolder}</figcaption>
+                                    <figcaption className="mt-1 text-sm text-[#5a6b61]">
+                                        {primaryImage.copyrightHolder}
+                                    </figcaption>
                                 )}
                             </figure>
                         )}
@@ -356,12 +428,20 @@ export default function Show({
                         {ambiguous && (
                             <div className="mt-6">
                                 <h2 className="text-xl font-semibold text-[#1e352f]">
-                                    In Oregon, this name is a synonym for the following accepted{' '}
-                                    {acceptedSynonyms.length === 1 ? 'taxon' : 'taxa'}:
+                                    In Oregon, this name is a synonym for the
+                                    following accepted{' '}
+                                    {acceptedSynonyms.length === 1
+                                        ? 'taxon'
+                                        : 'taxa'}
+                                    :
                                 </h2>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                     {acceptedSynonyms.map((accepted) => (
-                                        <a key={accepted.tid} href={`/taxa/${accepted.tid}`} className="italic underline">
+                                        <a
+                                            key={accepted.tid}
+                                            href={`/taxa/${accepted.tid}`}
+                                            className="italic underline"
+                                        >
                                             {accepted.sciname} {accepted.author}
                                         </a>
                                     ))}
@@ -369,15 +449,26 @@ export default function Show({
                             </div>
                         )}
 
-                        {!ambiguous && <DescriptionTabs descriptions={descriptions} />}
+                        {!ambiguous && (
+                            <DescriptionTabs descriptions={descriptions} />
+                        )}
 
                         {!ambiguous && spp.length > 0 && (
                             <section className="mt-8">
-                                <h2 className="text-xl font-semibold text-[#1e352f]">Subspecies and varieties</h2>
+                                <h2 className="text-xl font-semibold text-[#1e352f]">
+                                    Subspecies and varieties
+                                </h2>
                                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                     {spp.map((subspecies) => (
-                                        <a key={subspecies.tid} href={`/taxa/${subspecies.tid}`} className="rounded border border-[#d7e0d9] p-3 hover:border-[#1e352f]">
-                                            <span className="italic">{subspecies.sciname}</span> {subspecies.author}
+                                        <a
+                                            key={subspecies.tid}
+                                            href={`/taxa/${subspecies.tid}`}
+                                            className="rounded border border-[#d7e0d9] p-3 hover:border-[#1e352f]"
+                                        >
+                                            <span className="italic">
+                                                {subspecies.sciname}
+                                            </span>{' '}
+                                            {subspecies.author}
                                         </a>
                                     ))}
                                 </div>
@@ -408,26 +499,41 @@ export default function Show({
                                     synonyms={synonyms}
                                 />
                                 <section className="mb-6 print:hidden">
-                                    <h2 className="mb-3 text-lg font-bold text-[#1e352f]">Distribution</h2>
+                                    <h2 className="mb-3 text-lg font-bold text-[#1e352f]">
+                                        Distribution
+                                    </h2>
                                     <a
                                         href={`https://oregonflora.org/collections/map/leafletmap.php?usethes=1&taxa=${tid}&gridSizeSetting=30`}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="block"
                                     >
-                                        <img src={`/images/taxa/maps/${tid}.jpg`} alt={`Distribution of ${sciname}`} className="w-full border border-[#d7e0d9]" />
-                                        <span className="mt-1 block text-right text-sm text-[#1e352f] underline">Click/tap to launch</span>
+                                        <img
+                                            src={`/images/taxa/maps/${tid}.jpg`}
+                                            alt={`Distribution of ${sciname}`}
+                                            className="w-full border border-[#d7e0d9]"
+                                        />
+                                        <span className="mt-1 block text-right text-sm text-[#1e352f] underline">
+                                            Click/tap to launch
+                                        </span>
                                     </a>
                                 </section>
                             </>
                         )}
 
                         <section>
-                            <h2 className="mb-3 text-lg font-bold text-[#1e352f]">Web links</h2>
+                            <h2 className="mb-3 text-lg font-bold text-[#1e352f]">
+                                Web links
+                            </h2>
                             <ul className="space-y-1 text-sm">
                                 {webLinks.map((link) => (
                                     <li key={link.url}>
-                                        <a href={link.url} target="_blank" rel="noreferrer" className="text-[#1e352f] underline">
+                                        <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-[#1e352f] underline"
+                                        >
                                             {link.title}
                                         </a>
                                     </li>

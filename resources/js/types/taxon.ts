@@ -45,7 +45,10 @@ export interface TaxonImage {
     fulldate: string;
 }
 
-export type ImageBasis = 'HumanObservation' | 'PreservedSpecimen' | 'LivingSpecimen';
+export type ImageBasis =
+    | 'HumanObservation'
+    | 'PreservedSpecimen'
+    | 'LivingSpecimen';
 
 export type ImagesBasis = Record<ImageBasis, TaxonImage[]>;
 
