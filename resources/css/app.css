@@ -145,9 +145,7 @@
 }
 
 .site-header {
-    background-image:
-        linear-gradient(rgba(95, 176, 33, 0.82), rgba(95, 176, 33, 0.82)),
-        url('/images/site/OF-Header_May8.png');
+    background-image: url('/images/site/OF-Header_May8.png');
     background-position: center;
     background-repeat: repeat-x;
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.16);

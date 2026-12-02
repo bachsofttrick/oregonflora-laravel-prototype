@@ -197,6 +197,22 @@ test('an unknown taxon id returns 404', function (): void {
     $this->get('/taxa/999999')->assertNotFound();
 });
 
+test('taxon suggestions match scientific and common names', function (): void {
+    $this->getJson('/taxa/suggestions?q=arabis')
+        ->assertOk()
+        ->assertJsonFragment([
+            'text' => 'Arabis aculeolata',
+            'taxonId' => 2837,
+            'tidaccepted' => 2837,
+        ]);
+
+    $this->getJson('/taxa/suggestions?q=waldo')
+        ->assertOk()
+        ->assertJsonFragment(['text' => 'Waldo rockcress', 'taxonId' => 2837]);
+
+    $this->getJson('/taxa/suggestions?q=a')->assertExactJson([]);
+});
+
 test('the taxon page renders with the expected profile props', function (): void {
     $this->get('/taxa/2837')
         ->assertOk()
