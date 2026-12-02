@@ -13,6 +13,8 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
+    --font-site: 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
@@ -140,4 +142,12 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+.site-header {
+    background-image: linear-gradient(rgba(95, 176, 33, 0.82), rgba(95, 176, 33, 0.82)),
+        url('/images/site/OF-Header_May8.png');
+    background-position: center;
+    background-repeat: repeat-x;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.16);
 }
